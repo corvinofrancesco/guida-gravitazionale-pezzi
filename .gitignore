@@ -10,3 +10,7 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Simulazione: ambiente virtuale e risultati rigenerabili
+simulazione/.venv/
+simulazione/risultati/

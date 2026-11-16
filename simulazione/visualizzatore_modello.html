@@ -1,0 +1,337 @@
+<title>Banco prova virtuale pedone</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: banco di prova — vista 3D a sinistra, comandi e esito a destra; sotto, i numeri della campagna. */
+:root {
+  --bg: #f3f4f6; --panel: #ffffff; --fg: #1d232b; --muted: #5b6573; --line: #d7dbe1;
+  --accent: #2f5fd0; --ok: #1f7a4a; --bad: #b3362b; --warn: #9a6a00; --scene: #e9ecf0;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161b; --panel: #1a2027; --fg: #e3e7ec; --muted: #98a2af; --line: #2e3640;
+  --accent: #7ea2ff; --ok: #5cc48c; --bad: #ef7b6f; --warn: #e0b54f; --scene: #161b21; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12161b; --panel: #1a2027; --fg: #e3e7ec; --muted: #98a2af; --line: #2e3640;
+  --accent: #7ea2ff; --ok: #5cc48c; --bad: #ef7b6f; --warn: #e0b54f; --scene: #161b21; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 20px; }
+h1 { font-size: 1.6rem; font-weight: 600; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 8px; }
+.sub { color: var(--muted); margin: 4px 0 0; max-width: 70ch; }
+.banco { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; }
+@media (max-width: 820px) { .banco { grid-template-columns: minmax(0, 1fr); } }
+.vista { position: relative; background: var(--scene); border: 1px solid var(--line); border-radius: 6px; aspect-ratio: 4 / 3; max-width: 100%; overflow: hidden; }
+.vista canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.legenda { position: absolute; left: 10px; bottom: 8px; font: 11px var(--mono); color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+.legenda i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; border-radius: 2px; }
+.comandi { display: grid; gap: 14px; align-content: start; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
+legend { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { font: 13px var(--sans); padding: 5px 10px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
+.chips button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.esito { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px; display: grid; gap: 6px; }
+.pill { justify-self: start; font: 600 12px var(--mono); padding: 3px 8px; border-radius: 3px; color: var(--panel); }
+.esito .det { font: 12px var(--mono); color: var(--muted); }
+.player { display: flex; gap: 10px; align-items: center; }
+.player button { font: 600 13px var(--sans); padding: 6px 14px; border-radius: 4px; border: 0; background: var(--accent); color: var(--panel); cursor: pointer; }
+.player input { flex: 1; min-width: 0; accent-color: var(--accent); }
+.player output { font: 12px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; min-width: 4.5ch; text-align: right; }
+.numeri { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.numeri section { min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); }
+th { font-weight: 500; color: var(--muted); font-size: 12px; }
+td.n { text-align: right; font-family: var(--mono); }
+.nota { color: var(--muted); font-size: 13px; max-width: 75ch; }
+.nota strong { color: var(--fg); }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Banco prova virtuale: pedone sulla guida</h1>
+    <p class="sub">Simulazione fisica (MuJoCo) della rampa B e dell'uscita C con le misure di <code>genera_svg.py</code> e il pedone del tuo set (H 48,5 · base 27). Pezzo zavorrato, canale 34 mm. Trascina per ruotare la vista, rotella per lo zoom.</p>
+  </header>
+
+  <div class="banco">
+    <div class="vista" id="vista">
+      <div class="legenda">
+        <span><i style="background:#c9a66b"></i>B1/C1 piani</span>
+        <span><i style="background:#8a6a45"></i>B3/C2 canale</span>
+        <span><i style="background:#4d7fd9"></i>B5 striscia</span>
+        <span><i style="background:#d9473a"></i>soglia</span>
+      </div>
+    </div>
+    <div class="comandi">
+      <fieldset><legend>Scenario</legend><div class="chips" id="c-scenario"></div></fieldset>
+      <fieldset><legend>Inclinazione</legend><div class="chips" id="c-incl"></div></fieldset>
+      <fieldset><legend>Attrito</legend><div class="chips" id="c-attrito"></div></fieldset>
+      <fieldset><legend>Partenza</legend><div class="chips" id="c-tipo"></div></fieldset>
+      <div class="esito" aria-live="polite">
+        <span class="pill" id="pill">—</span>
+        <span id="esito-testo"></span>
+        <span class="det" id="esito-det"></span>
+      </div>
+      <div class="player">
+        <button id="play" type="button">Pausa</button>
+        <input id="tempo" type="range" min="0" max="1" step="1" value="0" aria-label="Tempo">
+        <output id="t-out">0,00 s</output>
+      </div>
+    </div>
+  </div>
+
+  <div class="numeri">
+    <section>
+      <h2>Guida attuale: 2322 lanci</h2>
+      <table>
+        <tr><th>Esito</th><th class="n">Lanci</th></tr>
+        <tr><td>Incastrato sotto B5</td><td class="n">1013</td></tr>
+        <tr><td>Fermo sulla rampa (attrito)</td><td class="n">1051</td></tr>
+        <tr><td>Ancora in lento movimento</td><td class="n">257</td></tr>
+        <tr><td>Uscito dalla guida</td><td class="n">1</td></tr>
+        <tr><td><strong>Arrivato all'uscita</strong></td><td class="n"><strong>0</strong></td></tr>
+      </table>
+      <p class="nota">54 varianti: inclinazione 15/20/25°, canale 30/34/38, attrito 0,25/0,4/0,6, pezzo zavorrato o di legno; 3 partenze del protocollo + 40 lanci casuali ciascuna.</p>
+    </section>
+    <section>
+      <h2>Senza B5 e soglia: dove il pezzo scivola</h2>
+      <table>
+        <tr><th>Partenza</th><th class="n">Zavorrato in piedi</th><th class="n">Legno in piedi</th></tr>
+        <tr><td>In piedi</td><td class="n">9 / 12</td><td class="n">9 / 12</td></tr>
+        <tr><td>Coricato, base a valle</td><td class="n">9 / 12</td><td class="n">0 / 12</td></tr>
+        <tr><td>Coricato, base a monte</td><td class="n">0 / 12</td><td class="n">0 / 12</td></tr>
+        <tr><td>Casuale</td><td class="n">194 / 480</td><td class="n">19 / 480</td></tr>
+      </table>
+      <p class="nota">Solo le varianti con attrito minore di tan(inclinazione): 15–25° con 0,25 e 25° con 0,4. Con la soglia da 3 mm l'88% dei lanci si ferma.</p>
+    </section>
+    <section>
+      <h2>Cosa dice (e cosa no)</h2>
+      <p class="nota"><strong>B5 blocca il passaggio:</strong> scende a 22 mm, sotto l'ingombro del pedone sia in piedi (48,5) sia coricato (27). <strong>La zavorra conta più della forma:</strong> il raddrizzamento osservato viene dal baricentro basso e dal cambio di pendenza all'uscita. <strong>Base a monte: mai raddrizzato.</strong></p>
+      <p class="nota">Attrito, rimbalzo, peso e baricentro non sono misurati: sono ipotesi. Il modello indica tendenze; solo una prova fisica può confermarle.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+// Vista 3D senza WebGL: proiezione prospettica e algoritmo del pittore su canvas 2D.
+const DATI = /*DATI*/null;
+const ETICHETTE = {
+  uscita_in_piedi: ["In piedi all'uscita", "--ok"],
+  uscita_coricato: ["Coricato all'uscita", "--warn"],
+  uscita_capovolto: ["Capovolto all'uscita", "--warn"],
+  fermo_sotto_B5: ["Incastrato sotto B5", "--bad"],
+  fermo_sulla_rampa: ["Fermo sulla rampa", "--bad"],
+  lento_sulla_rampa: ["Ancora in movimento lento", "--warn"],
+  fuori_guida: ["Uscito dalla guida", "--bad"],
+};
+const TIPI = { in_piedi: "In piedi", coricato_base_valle: "Coricato, base a valle", coricato_base_monte: "Coricato, base a monte" };
+const COLORI = { B1: [201,166,107], C1: [201,166,107], B2: [184,148,102], B3: [138,106,69], C2: [138,106,69], B4: [184,148,102], B5: [77,127,217], soglia: [217,71,58], fermo: [136,136,136] };
+const TRASP = { B2: 0.16, B4: 0.2, B5: 0.5, fermo: 0.25 };
+const stato = { scenario: DATI.scenari[0].chiave, incl: 20, attrito: 0.25, tipo: "coricato_base_valle", f: 0, play: true, sporco: true };
+
+// --- algebra minima (z verso l'alto, mm)
+const sub = (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
+const add = (a, b) => [a[0]+b[0], a[1]+b[1], a[2]+b[2]];
+const mul = (a, s) => [a[0]*s, a[1]*s, a[2]*s];
+const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+const norm = a => mul(a, 1 / Math.hypot(...a));
+function qrot(q, v) {           // q = [w, x, y, z]
+  const [w, x, y, z] = q, u = [x, y, z];
+  const t = mul(cross(u, v), 2);
+  return add(add(v, mul(t, w)), cross(u, t));
+}
+
+// --- poligoni statici della guida (facce dei parallelepipedi, suddivise in tasselli)
+const TASSELLO = 14;
+function facceBox(b) {
+  const [hx, hy, hz] = b.mezze, c = b.centro, q = b.quat;
+  const col = COLORI[b.codice] ?? [150,150,150], a = TRASP[b.codice] ?? 1;
+  const out = [];
+  // ogni faccia: normale locale e due assi del piano con le rispettive mezze misure
+  const def = [
+    [[0,0,1], [1,0,0], hx, [0,1,0], hy, hz], [[0,0,-1], [0,1,0], hy, [1,0,0], hx, hz],
+    [[1,0,0], [0,1,0], hy, [0,0,1], hz, hx], [[-1,0,0], [0,0,1], hz, [0,1,0], hy, hx],
+    [[0,1,0], [0,0,1], hz, [1,0,0], hx, hy], [[0,-1,0], [1,0,0], hx, [0,0,1], hz, hy],
+  ];
+  for (const [n, u, hu, v, hv, hn] of def) {
+    const nu = Math.max(1, Math.ceil(2 * hu / TASSELLO)), nv = Math.max(1, Math.ceil(2 * hv / TASSELLO));
+    const nW = qrot(q, n);
+    for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
+      const u0 = -hu + 2*hu*i/nu, u1 = -hu + 2*hu*(i+1)/nu, v0 = -hv + 2*hv*j/nv, v1 = -hv + 2*hv*(j+1)/nv;
+      const p = (uu, vv) => add(c, qrot(q, add(add(mul(n, hn), mul(u, uu)), mul(v, vv))));
+      out.push({ pts: [p(u0,v0), p(u1,v0), p(u1,v1), p(u0,v1)], n: nW, col, a });
+    }
+  }
+  return out;
+}
+
+// --- pedone: prismi a 16 lati + sfera (terna del pezzo)
+const LATI = 16;
+const PEDONE = [];
+for (const [, r, z0, z1] of DATI.pedone.profilo) {
+  for (let i = 0; i < LATI; i++) {
+    const a0 = 2*Math.PI*i/LATI, a1 = 2*Math.PI*(i+1)/LATI, am = (a0 + a1) / 2;
+    const P = (a, z) => [r*Math.cos(a), r*Math.sin(a), z];
+    PEDONE.push({ pts: [P(a0,z0), P(a1,z0), P(a1,z1), P(a0,z1)], n: [Math.cos(am), Math.sin(am), 0] });
+  }
+  for (const [z, s] of [[z0, -1], [z1, 1]]) {
+    const pts = []; for (let i = 0; i < LATI; i++) { const a = 2*Math.PI*i/LATI; pts.push([r*Math.cos(a), r*Math.sin(a), z]); }
+    if (s < 0) pts.reverse();
+    PEDONE.push({ pts, n: [0, 0, s] });
+  }
+}
+{
+  const [r, zc] = DATI.pedone.testa, NL = 8, NA = 14;
+  const S = (i, j) => { const th = Math.PI * i / NL, ph = 2*Math.PI*j/NA; return [r*Math.sin(th)*Math.cos(ph), r*Math.sin(th)*Math.sin(ph), zc + r*Math.cos(th)]; };
+  for (let i = 0; i < NL; i++) for (let j = 0; j < NA; j++) {
+    const pts = [S(i,j), S(i+1,j), S(i+1,j+1), S(i,j+1)];
+    const m = mul(pts.reduce((a, b) => add(a, b)), 0.25);
+    PEDONE.push({ pts, n: norm(sub(m, [0,0,zc])) });
+  }
+}
+
+// --- camera orbitale
+const vista = document.getElementById("vista");
+const tela = document.createElement("canvas"); tela.setAttribute("aria-label", "Vista 3D della guida e del pedone"); vista.prepend(tela);
+const ctx = tela.getContext("2d");
+const cam = { yaw: -1.2, pitch: 0.5, dist: 420, target: [-50, 0, 25] };
+const LUCE = norm([-0.4, -0.6, 1]);
+let facceGuida = [], geoChiave = "";
+
+function base() {
+  const cp = Math.cos(cam.pitch);
+  const fwd = [-cp*Math.cos(cam.yaw), -cp*Math.sin(cam.yaw), -Math.sin(cam.pitch)];
+  const pos = sub(cam.target, mul(fwd, cam.dist));
+  const right = norm(cross(fwd, [0,0,1]));
+  const up = cross(right, fwd);
+  return { pos, fwd, right, up };
+}
+
+function disegna() {
+  const W = tela.width, H = tela.height, B = base(), f = Math.min(W, H) * 1.6;
+  ctx.clearRect(0, 0, W, H);
+  const l = lancio(), fr = l.fotogrammi[Math.min(stato.f, l.fotogrammi.length - 1)];
+  const pp = [fr[0]*1000, fr[1]*1000, fr[2]*1000], pq = [fr[3], fr[4], fr[5], fr[6]];
+  const lista = [];
+  const metti = (pts, n, col, a) => {
+    const m = mul(pts.reduce((x, y) => add(x, y)), 1 / pts.length);
+    const vis = sub(m, B.pos);
+    if (dot(n, vis) >= 0) return;                      // faccia di spalle
+    const scr = [];
+    for (const p of pts) {
+      const v = sub(p, B.pos), z = dot(v, B.fwd);
+      if (z < 5) return;
+      scr.push([W/2 + f * dot(v, B.right) / z, H/2 - f * dot(v, B.up) / z]);
+    }
+    const k = 0.55 + 0.45 * Math.max(0, dot(n, LUCE));
+    lista.push({ d: dot(vis, vis), scr, rgb: col.map(c => Math.round(c * k)), a });
+  };
+  for (const fc of facceGuida) metti(fc.pts, fc.n, fc.col, fc.a);
+  for (const fc of PEDONE) metti(fc.pts.map(p => add(pp, qrot(pq, p))), qrot(pq, fc.n), [44, 48, 55], 1);
+  lista.sort((a, b) => b.d - a.d);
+  for (const p of lista) {
+    ctx.beginPath(); ctx.moveTo(...p.scr[0]);
+    for (let i = 1; i < p.scr.length; i++) ctx.lineTo(...p.scr[i]);
+    ctx.closePath();
+    ctx.fillStyle = `rgba(${p.rgb[0]},${p.rgb[1]},${p.rgb[2]},${p.a})`;
+    ctx.fill();
+    if (p.a === 1) { ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 0.6; ctx.stroke(); }
+  }
+}
+
+// --- dati selezionati
+const scen = () => DATI.scenari.find(s => s.chiave === stato.scenario);
+function lancio() {
+  return scen().lanci.find(l => l.tipo === stato.tipo && l.variante.inclinazione === stato.incl && Math.abs(l.variante.attrito - stato.attrito) < 1e-6);
+}
+function aggiorna() {
+  const s = scen(), k = s.chiave + stato.incl;
+  if (k !== geoChiave) { facceGuida = s.geometria[stato.incl].flatMap(facceBox); geoChiave = k; }
+  const l = lancio(), tempo = document.getElementById("tempo");
+  tempo.max = Math.max(0, l.fotogrammi.length - 1);
+  stato.f = 0; tempo.value = 0;
+  const [txt, col] = ETICHETTE[l.esito] ?? [l.esito, "--muted"];
+  const pill = document.getElementById("pill");
+  pill.textContent = l.esito.replaceAll("_", " ");
+  pill.style.background = `var(${col})`;
+  document.getElementById("esito-testo").textContent = txt;
+  document.getElementById("esito-det").textContent = `${(l.fotogrammi.length / DATI.fps).toFixed(2).replace(".", ",")} s simulati · pezzo zavorrato · canale ${l.variante.canale} mm`;
+  mostra();
+  renderChips();
+}
+function mostra() {
+  document.getElementById("tempo").value = stato.f;
+  document.getElementById("t-out").textContent = (stato.f / DATI.fps).toFixed(2).replace(".", ",") + " s";
+  stato.sporco = true;
+}
+
+// --- comandi
+function chips(id, valori, chiave, label) {
+  const box = document.getElementById(id); box.innerHTML = "";
+  for (const v of valori) {
+    const b = document.createElement("button"); b.type = "button";
+    b.textContent = label(v); b.setAttribute("aria-pressed", String(stato[chiave] === v));
+    b.onclick = () => { stato[chiave] = v; stato.play = true; document.getElementById("play").textContent = "Pausa"; aggiorna(); };
+    box.appendChild(b);
+  }
+}
+function renderChips() {
+  chips("c-scenario", DATI.scenari.map(s => s.chiave), "scenario", v => DATI.scenari.find(s => s.chiave === v).nome);
+  chips("c-incl", [15, 20, 25], "incl", v => v + "°");
+  chips("c-attrito", [0.25, 0.4], "attrito", v => String(v).replace(".", ","));
+  chips("c-tipo", Object.keys(TIPI), "tipo", v => TIPI[v]);
+}
+document.getElementById("play").onclick = (e) => {
+  const l = lancio();
+  if (!stato.play && stato.f >= l.fotogrammi.length - 1) stato.f = 0;
+  stato.play = !stato.play; e.target.textContent = stato.play ? "Pausa" : "Riproduci";
+};
+document.getElementById("tempo").oninput = (e) => { stato.f = +e.target.value; stato.play = false; document.getElementById("play").textContent = "Riproduci"; mostra(); };
+
+// orbita: trascina per ruotare, rotella o pizzico per lo zoom
+const tocchi = new Map(); let pizzico = 0;
+tela.addEventListener("pointerdown", e => { tela.setPointerCapture(e.pointerId); tocchi.set(e.pointerId, [e.clientX, e.clientY]); });
+tela.addEventListener("pointermove", e => {
+  if (!tocchi.has(e.pointerId)) return;
+  const [x0, y0] = tocchi.get(e.pointerId); tocchi.set(e.pointerId, [e.clientX, e.clientY]);
+  if (tocchi.size === 2) {
+    const [a, b] = [...tocchi.values()], d = Math.hypot(a[0]-b[0], a[1]-b[1]);
+    if (pizzico) cam.dist = Math.min(1200, Math.max(150, cam.dist * pizzico / d));
+    pizzico = d;
+  } else {
+    cam.yaw -= (e.clientX - x0) * 0.008;
+    cam.pitch = Math.min(1.45, Math.max(-0.2, cam.pitch + (e.clientY - y0) * 0.008));
+  }
+  stato.sporco = true;
+});
+const fine = e => { tocchi.delete(e.pointerId); pizzico = 0; };
+tela.addEventListener("pointerup", fine); tela.addEventListener("pointercancel", fine);
+tela.addEventListener("wheel", e => { e.preventDefault(); cam.dist = Math.min(1200, Math.max(150, cam.dist * Math.exp(e.deltaY * 0.001))); stato.sporco = true; }, { passive: false });
+
+// --- ciclo
+function dimensiona() {
+  const r = Math.min(window.devicePixelRatio || 1, 2);
+  tela.width = Math.round(vista.clientWidth * r); tela.height = Math.round(vista.clientHeight * r);
+  tela.style.width = "100%"; tela.style.height = "100%";
+  stato.sporco = true;
+}
+new ResizeObserver(dimensiona).observe(vista);
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { stato.play = false; document.getElementById("play").textContent = "Riproduci"; }
+let ultimo = 0, acc = 0;
+function ciclo(t) {
+  const dt = Math.min(0.1, (t - ultimo) / 1000); ultimo = t;
+  if (stato.play) {
+    acc += dt;
+    const l = lancio(), passo = 1 / DATI.fps;
+    while (acc >= passo) { acc -= passo; stato.f = stato.f < l.fotogrammi.length - 1 ? stato.f + 1 : 0; }
+    mostra();
+  }
+  if (stato.sporco) { disegna(); stato.sporco = false; }
+  requestAnimationFrame(ciclo);
+}
+dimensiona(); aggiorna(); requestAnimationFrame(ciclo);
+</script>

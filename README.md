@@ -151,6 +151,8 @@ Dettaglio sul **foglio 3** (sezione del canale + profilo laterale). Valori chiav
 
 > **Dati reali.** Queste quote sono confrontate con misure di set reali nella cartella [`dati/`](dati/README.md): vedi [ipotesi_guida.md](dati/ipotesi_guida.md) per cosa è supportato, da verificare o non confermato (ad esempio il collo del pedone, stimato da foto, risulta più sottile di 12 mm).
 
+> **Simulazione.** Prima di costruire si possono provare le varianti in una simulazione fisica 3D: vedi [`simulazione/`](simulazione/README.md). Prima campagna (2026-11-16): con la guida attuale nessun pedone arriva all'uscita (la striscia `B5` scende sotto l'ingombro del pezzo).
+
 > **Costruzione.** Materiali, utensili, procedure per il cartone da 3 mm e protocollo di prova sono in [`costruzione/`](costruzione/README.md).
 
 ---
@@ -184,7 +186,7 @@ Dettaglio sul **foglio 3** (sezione del canale + profilo laterale). Valori chiav
 - Forbici o taglierino + base da taglio, righello metallico.
 - Nastro di carta (preferito: si stacca e riposiziona) e/o colla.
 - Scarti di cartone per **distanziatori e rinforzi**.
-- **Niente** motori, elettronica o stampa 3D.
+- Niente motori né elettronica. La **stampa 3D è ammessa** (decisione del 2026-11-16, vedi [AGENTS.md](AGENTS.md)).
 
 Suggerimento: per le gambe `B6` e la base `BP1`, incolla **2–3 strati** di cartone
 per avere rigidità.

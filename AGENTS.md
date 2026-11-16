@@ -31,6 +31,7 @@ Il deliverable sono **sagome di taglio in SVG, scala 1:1, su fogli A4**, prodott
 - Nessuna dipendenza esterna: **solo libreria standard Python** (3.9+). Non aggiungere
   dipendenze senza motivo forte e senza dichiararlo nella PR.
 - **Eccezione: la cartella [`dati/`](dati/README.md)** contiene misure reali dei pezzi (CSV) e uno script di controllo. Non influisce sulle sagome e si modifica a parte. Ogni valore ha `stato` (`norma`/`dichiarato`/`stimato_foto`/`misurato`), `fonte` e `data`: non presentare come `misurato` ciò che è stimato. Dopo ogni modifica: `python3 dati/verifica_dati.py`.
+- **Eccezione: la cartella [`simulazione/`](simulazione/README.md)** contiene la simulazione fisica 3D (MuJoCo) che legge `CONFIG` da `genera_svg.py` senza modificarlo. Ha **dipendenze esterne** proprie (`simulazione/requirements.txt`, in un ambiente virtuale `simulazione/.venv`, non versionato); il generatore resta solo libreria standard. I risultati sono **ipotesi** (attrito, masse e baricentro non misurati): servono a scartare o scegliere varianti prima di costruirle, **mai a dichiarare validato** il meccanismo.
 - **Eccezione: la cartella [`costruzione/`](costruzione/README.md)** contiene materiali, utensili, procedure e protocollo di prova per costruire il prototipo. È documentazione e non cambia le sagome. Le indicazioni sul materiale sono ipotesi da provare, mai «validate»: i risultati delle prove vanno in `dati/prove_guida.csv`.
 
 ## Come lavorare (ciclo minimo)
@@ -55,7 +56,11 @@ Se tocchi una misura, **rilancia il generatore** e controlla che il report sia p
    non duplicando la sagoma.
 4. Ogni componente citato nei **disegni d'assieme** deve avere il suo **codice
    richiamato** (A1, B3, …). La nomenclatura è inutile se non compare nei disegni.
-5. Niente motori, elettronica o pezzi stampati in 3D: solo cartone, forbici, nastro.
+5. **Obiettivo: una soluzione utilizzabile il prima possibile.** Decisione dell'utente
+   (2026-11-16): sono ammessi cartone e **stampa 3D** (stampante presente, da mettere in
+   funzione); gli unici vincoli sono tempo, utensili e materiali disponibili
+   ([`costruzione/inventario.md`](costruzione/inventario.md)). Motori ed elettronica
+   restano esclusi finché l'utente non decide diversamente.
 6. Evita parti troppo sottili/fragili per il cartone.
 7. Non introdurre una **vista prospettica come sostituto** delle sagome di taglio.
 
