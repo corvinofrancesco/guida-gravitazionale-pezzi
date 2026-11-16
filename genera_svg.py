@@ -916,7 +916,10 @@ def svg_header(w, h, extra_defs=""):
             '<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="2.2" height="2.2" '
             'patternTransform="rotate(45)">'
             '<line x1="0" y1="0" x2="0" y2="2.2" style="stroke:#f0a000;stroke-width:0.5"/></pattern></defs>\n'
-            '%s') % (_f(w), _f(h), _f(w), _f(h), extra_defs)
+            '%s'
+            # sfondo bianco opaco: leggibile anche nelle anteprime con tema scuro
+            '<rect x="0" y="0" width="%s" height="%s" style="fill:#ffffff;stroke:none"/>\n'
+            ) % (_f(w), _f(h), _f(w), _f(h), extra_defs, _f(w), _f(h))
 
 
 def flatten(seq):
