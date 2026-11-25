@@ -1,0 +1,1 @@
+{"_note": "Linea di base PLA a 25 gradi (l'inclinazione si passa con --inclinazioni 25): rampa 240, C2 45, pareti 2,4 mm, spigolo vivo, uscita orizzontale", "rampa": {"lunghezza": 240.0}, "uscita_C": {"guida_altezza": 45.0}, "stampa": {"spessore_parete": 2.4}}

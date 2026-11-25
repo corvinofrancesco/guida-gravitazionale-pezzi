@@ -1,0 +1,4 @@
+{
+  "_note": "Esempio di override: B5 più alta all'uscita (22 -> 60 mm). Si usa con --override; genera_svg.py non viene modificato.",
+  "combo_B4": {"altezza_uscita": 60.0}
+}
