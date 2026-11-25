@@ -14,3 +14,7 @@ __pycache__/
 # Simulazione: ambiente virtuale e risultati rigenerabili
 simulazione/.venv/
 simulazione/risultati/
+
+# Stazione: foto e risultati delle prove di riconoscimento
+stazione/prove/
+stazione/anteprima.jpg

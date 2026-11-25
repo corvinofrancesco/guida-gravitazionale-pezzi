@@ -15,7 +15,7 @@ Compilato con le informazioni date dall'utente il 2026-11-16. Aggiornalo quando 
 | Stampante 3D | **Ultimaker 3**, doppio estrusore, piatto **215×215×200 mm** con un solo estrusore attivo (197×215 con due), **due print core AA 0.4** (confermati dall'utente il 2026-11-22) | materiale principale: **PLA**; vedi sotto |
 | Stampante 3D di riserva | Prusa i3 | ferma da tempo, **funzionamento incerto**: non contarci |
 | Raspberry Pi | **due**, con caratteristiche diverse (modelli da indicare) | controllore `G` della stazione (architettura B, vedi README) |
-| Webcam USB | sì, già configurata una volta sul Raspberry Pi | telecamera `D1` della stazione |
+| Webcam USB | sì, già configurata una volta sul Raspberry Pi: 1080p a 30 fps, **fuoco fisso**, grandangolo 110°, correzione automatica della luce (HDR), microfono, clip e treppiede, cavo 1,8 m | telecamera `D1` della stazione; il fuoco fisso e la luce automatica condizionano la prova (vedi `stazione/README.md`) |
 | ESP32-CAM | forse (l'utente non ricorda) | alternativa più economica alla webcam, per ora non usata |
 | Bilancia | da 0,1 g, **stato da verificare** (prova con monete, vedi `riparazione_pezzi.md` §3.5) | pesate dei pezzi e soglie degli spiombati |
 
