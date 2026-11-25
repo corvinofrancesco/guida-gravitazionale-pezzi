@@ -1,8 +1,21 @@
-# Guida gravitazionale per pezzi degli scacchi — prototipo in cartone
+# Guida gravitazionale per pezzi degli scacchi
 
-Prototipo **sperimentale** che riceve pezzi degli scacchi mescolati e prova a portarli
-in posizione verticale sfruttando solo la gravità. Tre moduli: **A** imbuto di
-alimentazione, **B** rampa con guide e raddrizzatore, **C** tratto di uscita verticale.
+Prototipo **sperimentale**, da stampare in 3D in PLA, per i set usati nei corsi.
+**Scopo:** ricevere pezzi mescolati, **ordinarli per tipo** (re, regina, alfiere, cavallo,
+torre, pedone) **e per colore**, e **separare quelli danneggiati** (spiombati, senza feltro).
+La gravità fa il grosso del lavoro; il colore lo riconosce una **stazione elettronica di
+controllo** a fine guida (telecamera o sensore di luminosità). Portare i pezzi in verticale
+è un mezzo, non lo scopo: un pezzo non raddrizzato può finire negli scarti e ripassare; il
+guasto da evitare è il **blocco** della guida.
+
+Moduli attuali: **A** imbuto di alimentazione, **B** rampa con guide e raddrizzatore, **C**
+tratto di uscita. Smistamento e stazione elettronica sono da progettare.
+
+> **Stato (2026-11-25).** Il cartone è stato abbandonato il 2026-11-22. Le sezioni 2–12
+> descrivono il prototipo in cartone (sagome SVG di `genera_svg.py`) e restano come
+> riferimento storico. La versione stampata è proposta in
+> [costruzione/stampa3d.md](costruzione/stampa3d.md); la riparazione dei pezzi (feltro e
+> zavorra) è in [costruzione/riparazione_pezzi.md](costruzione/riparazione_pezzi.md).
 
 > **Avviso onesto (obbligatorio).** Questo NON è un meccanismo validato. La gravità
 > **non** raddrizza un pezzo da qualunque orientamento. Il raddrizzatore (combi `B4`
@@ -153,7 +166,7 @@ Dettaglio sul **foglio 3** (sezione del canale + profilo laterale). Valori chiav
 
 > **Simulazione.** Prima di costruire si possono provare le varianti in una simulazione fisica 3D: vedi [`simulazione/`](simulazione/README.md). Prima campagna (2026-11-16): con la guida attuale nessun pedone arriva all'uscita (la striscia `B5` scende sotto l'ingombro del pezzo).
 
-> **Costruzione.** Materiali, utensili, procedure per il cartone da 3 mm e protocollo di prova sono in [`costruzione/`](costruzione/README.md).
+> **Costruzione.** Materiali, utensili, procedure per il cartone da 3 mm e protocollo di prova sono in [`costruzione/`](costruzione/README.md). Versione stampata in PLA: [`costruzione/stampa3d.md`](costruzione/stampa3d.md).
 
 ---
 
@@ -186,7 +199,7 @@ Dettaglio sul **foglio 3** (sezione del canale + profilo laterale). Valori chiav
 - Forbici o taglierino + base da taglio, righello metallico.
 - Nastro di carta (preferito: si stacca e riposiziona) e/o colla.
 - Scarti di cartone per **distanziatori e rinforzi**.
-- Niente motori né elettronica. La **stampa 3D è ammessa** (decisione del 2026-11-16, vedi [AGENTS.md](AGENTS.md)).
+- Elettronica solo nella stazione di controllo a fine guida (colore); il resto si stampa in PLA (decisioni del 2026-11-22 e 2026-11-25, vedi [AGENTS.md](AGENTS.md)).
 
 Suggerimento: per le gambe `B6` e la base `BP1`, incolla **2–3 strati** di cartone
 per avere rigidità.
