@@ -12,15 +12,19 @@ Prototipo **sperimentale** di una *guida gravitazionale per pezzi degli scacchi*
 **Scopo finale** (dell'utente, 2026-11-23 e 2026-11-25): **ordinare per tipo** (re, regina,
 alfiere, cavallo, torre, pedone) **e per colore** (bianchi e neri) i pezzi dei set usati nei
 corsi, e **separare quelli danneggiati** (spiombati, senza feltro). La gravità fa il grosso del
-lavoro; il colore lo riconosce una **stazione elettronica di controllo** a fine guida
-(telecamera o sensore di luminosità). Portare i pezzi in verticale è un mezzo, non lo scopo:
-un pezzo non raddrizzato può finire negli scarti e ripassare; il guasto da evitare è il
-**blocco** della guida.
+lavoro: porta i pezzi, uno alla volta, a una **stazione elettronica** a fine guida che
+riconosce **tipo e colore** (telecamera) e **pesa** il pezzo (spiombati); un **distributore a
+servo** lo manda nel contenitore giusto. È l'«alternativa B», scelta dall'utente il
+2026-11-25: i pezzi **non vanno raddrizzati**; il guasto da evitare è il **blocco** della
+guida.
 
-Moduli attuali: imbuto, rampa con raddrizzatore, uscita; smistamento e stazione elettronica
-sono da progettare. Le sagome SVG per il cartone (`genera_svg.py`) sono storiche; il
-generatore di STL è da definire (proposta in [costruzione/stampa3d.md](costruzione/stampa3d.md)).
-Dettagli nel [README.md](README.md).
+Moduli (schema e passaggi nel [README.md](README.md), sezione «Architettura», disegno
+[docs/architettura.svg](docs/architettura.svg)): **A** tramoggia, **B** scivolo, **C** coda e
+cancello, **D** stazione di riconoscimento, **E** distributore, **F** contenitori, **G**
+controllore, **H** pannello. Tutto è da progettare in dettaglio. Le sagome SVG per il cartone
+(`genera_svg.py`) e la proposta in [costruzione/stampa3d.md](costruzione/stampa3d.md),
+pensate per la guida con raddrizzatore, sono storiche o da rivedere; il generatore di STL è
+da definire. Se cambi l'architettura, aggiorna insieme il disegno e la tabella dei passaggi.
 
 ## Regola numero uno (non negoziabile)
 
@@ -69,9 +73,9 @@ Se tocchi una misura, **rilancia il generatore** e controlla che il report sia p
 5. **Obiettivo: una soluzione utilizzabile il prima possibile, con poco lavoro manuale.**
    Decisioni dell'utente: 2026-11-16 ammessa la stampa 3D; 2026-11-22 **PLA sulla
    Ultimaker 3, cartone abbandonato** (il lavoro manuale si riduce a pulire e assemblare le
-   parti stampate); 2026-11-25 **elettronica ammessa nella stazione di controllo a fine
-   guida** (riconoscimento del colore e separazione dei pezzi). Ogni altro uso di elettronica
-   o motori va deciso con l'utente. Vincoli: tempo, utensili e materiali disponibili
+   parti stampate); 2026-11-25 **elettronica e servo ammessi** per la stazione a fine guida:
+   riconoscimento di tipo e colore, pesata, cancello `C1`, sponda `D4` e distributore `E1`.
+   Ogni altro uso di elettronica o motori va deciso con l'utente. Vincoli: tempo, utensili e materiali disponibili
    ([`costruzione/inventario.md`](costruzione/inventario.md)).
 6. Evita parti troppo sottili o fragili (in PLA: pareti di almeno 1,6 mm; elementi elastici e
    spine nel piano di stampa, perché tra gli strati il PLA è più debole).

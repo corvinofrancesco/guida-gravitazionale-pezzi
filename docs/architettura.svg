@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="Helvetica, Arial, sans-serif">
+  <title>Architettura B: smistamento dei pezzi per tipo e colore</title>
+  <defs>
+    <marker id="freccia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="frecciaA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#bc4c00"/>
+    </marker>
+    <style>
+      .t  { font-size: 15px; fill: #1f2328; }
+      .s  { font-size: 13px; fill: #57606a; }
+      .m  { font-size: 16px; font-weight: bold; fill: #1f2328; }
+      .me { font-size: 15px; font-weight: bold; fill: #0969da; }
+      .h  { font-size: 24px; font-weight: bold; fill: #1f2328; }
+      .n  { font-size: 14px; font-weight: bold; fill: #ffffff; text-anchor: middle; }
+      .c  { font-size: 11px; font-weight: bold; fill: #bc4c00; text-anchor: middle; }
+      .pla { fill: #d0d7de; stroke: #6e7781; stroke-width: 1.5; }
+      .ele { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.5; }
+      .att { fill: #fff1e5; stroke: #bc4c00; stroke-width: 1.5; }
+      .pz  { fill: #57606a; }
+      .sig { fill: none; stroke: #0969da; stroke-width: 1.5; stroke-dasharray: 6 4; }
+      .num { fill: #1f2328; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="800" fill="#ffffff"/>
+
+  <!-- Titolo -->
+  <text x="30" y="40" class="h">Architettura B: smistamento per tipo e colore</text>
+  <text x="30" y="64" class="s">Ipotesi di progetto (scelta il 2026-11-25), non validata. I pezzi vanno da sinistra a destra; i numeri rimandano ai passaggi del README.</text>
+
+  <!-- Linea dei segnali (sotto ai disegni) -->
+  <path class="sig" d="M604,280 L604,445 L1190,445 L1190,665 L1180,665"/>
+  <path class="sig" d="M730,382 L730,445"/>
+  <path class="sig" d="M1068,386 L1190,386 L1190,445"/>
+
+  <!-- A · Tramoggia -->
+  <polygon class="pla" points="70,110 250,110 180,215 140,215"/>
+  <rect class="pla" x="140" y="215" width="40" height="20"/>
+  <circle class="pz" cx="115" cy="132" r="8"/>
+  <rect class="pz" x="140" y="124" width="30" height="11" rx="4"/>
+  <circle class="pz" cx="200" cy="138" r="7"/>
+  <rect class="pz" x="150" y="150" width="11" height="26" rx="4"/>
+  <rect class="pz" x="172" y="160" width="24" height="10" rx="4"/>
+  <circle class="num" cx="52" cy="104" r="13"/><text x="52" y="109" class="n">1</text>
+  <text x="20" y="262" class="m">A · Tramoggia</text>
+  <text x="20" y="281" class="s">pezzi versati alla rinfusa</text>
+  <text x="20" y="298" class="s">uscita di almeno 50 mm</text>
+
+  <!-- B · Scivolo -->
+  <polygon class="pla" points="150,232 450,345 450,362 150,249"/>
+  <g transform="translate(300,281) rotate(20.6)"><rect class="pz" x="-22" y="-7" width="44" height="14" rx="5"/></g>
+  <circle class="num" cx="215" cy="208" r="13"/><text x="215" y="213" class="n">2</text>
+  <text x="170" y="362" class="m">B · Scivolo inclinato (30–35°)</text>
+  <text x="170" y="381" class="s">canale a U in PLA: i pezzi scendono</text>
+  <text x="170" y="398" class="s">coricati o in piedi, senza raddrizzarli</text>
+
+  <!-- C · Coda e cancello -->
+  <rect class="pla" x="450" y="345" width="150" height="17"/>
+  <rect class="pz" x="465" y="331" width="40" height="14" rx="5"/>
+  <rect class="pz" x="515" y="323" width="22" height="22" rx="4"/>
+  <rect class="att" x="582" y="292" width="8" height="53"/>
+  <rect class="att" x="571" y="270" width="30" height="20"/>
+  <text x="586" y="284" class="c">C1</text>
+  <circle class="num" cx="485" cy="300" r="13"/><text x="485" y="305" class="n">3</text>
+  <text x="440" y="400" class="m">C · Coda e cancello</text>
+  <text x="440" y="418" class="s">C1 cancello a servo:</text>
+  <text x="440" y="435" class="s">un pezzo alla volta</text>
+
+  <!-- D · Stazione di riconoscimento -->
+  <rect x="610" y="120" width="240" height="262" rx="10" fill="#f6f8fa" stroke="#0969da" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="622" y="143" class="me">D · Stazione</text>
+  <text x="622" y="161" class="me">di riconoscimento</text>
+  <text x="622" y="178" class="s">chiusa, luce costante</text>
+  <circle class="num" cx="822" cy="145" r="13"/><text x="822" y="150" class="n">4</text>
+  <rect class="ele" x="770" y="172" width="60" height="30" rx="4"/>
+  <polygon class="ele" points="792,202 808,202 816,214 784,214"/>
+  <text x="622" y="200" class="s">D1 webcam USB</text>
+  <line x1="800" y1="214" x2="650" y2="316" stroke="#0969da" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+  <line x1="800" y1="214" x2="820" y2="316" stroke="#0969da" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+  <rect class="ele" x="630" y="210" width="60" height="7" rx="2"/>
+  <text x="622" y="236" class="s">D2 luci LED</text>
+  <rect class="pla" x="640" y="318" width="180" height="10"/>
+  <rect class="pz" x="690" y="302" width="60" height="16" rx="6"/>
+  <rect class="ele" x="700" y="328" width="60" height="16" rx="2"/>
+  <rect class="att" x="822" y="290" width="7" height="28"/>
+  <rect class="att" x="812" y="270" width="30" height="18"/>
+  <text x="827" y="283" class="c">D4</text>
+  <circle class="num" cx="680" cy="345" r="13"/><text x="680" y="350" class="n">5</text>
+  <text x="622" y="374" class="s">D3 cella di carico</text>
+  <text x="766" y="374" class="s">D4 sponda</text>
+
+  <!-- Passaggio verso il distributore -->
+  <path d="M834,312 C880,310 960,318 1008,344" fill="none" stroke="#1a7f37" stroke-width="2.5" marker-end="url(#freccia)"/>
+
+  <!-- E · Distributore girevole -->
+  <text x="875" y="175" class="m">E · Distributore girevole</text>
+  <text x="875" y="194" class="s">E1 servo: ruota il tubo</text>
+  <text x="875" y="211" class="s">sul contenitore scelto</text>
+  <polygon class="pla" points="1000,350 1050,350 1035,378 1015,378"/>
+  <line x1="1025" y1="386" x2="1000" y2="470" stroke="#bc4c00" stroke-width="12" stroke-linecap="round" opacity="0.85"/>
+  <circle class="att" cx="1025" cy="386" r="7"/>
+  <rect class="att" x="1040" y="378" width="28" height="16"/>
+  <text x="1054" y="390" class="c">E1</text>
+  <path d="M960,420 Q1025,445 1090,420" fill="none" stroke="#bc4c00" stroke-width="1.5" marker-start="url(#frecciaA)" marker-end="url(#frecciaA)"/>
+  <circle class="num" cx="1110" cy="330" r="13"/><text x="1110" y="335" class="n">6</text>
+
+  <!-- F · Contenitori -->
+  <g>
+    <rect x="872"  y="480" width="21" height="40" fill="#ffffff" stroke="#6e7781"/>
+    <rect x="895.4" y="480" width="21" height="40" fill="#ffffff" stroke="#6e7781"/>
+    <rect x="918.8" y="480" width="21" height="40" fill="#ffffff" stroke="#6e7781"/>
+    <rect x="942.2" y="480" width="21" height="40" fill="#ffffff" stroke="#6e7781"/>
+    <rect x="965.6" y="480" width="21" height="40" fill="#ffffff" stroke="#6e7781"/>
+    <rect x="989"  y="480" width="21" height="40" fill="#ffffff" stroke="#6e7781"/>
+    <rect x="1012.4" y="480" width="21" height="40" fill="#57606a" stroke="#1f2328"/>
+    <rect x="1035.8" y="480" width="21" height="40" fill="#57606a" stroke="#1f2328"/>
+    <rect x="1059.2" y="480" width="21" height="40" fill="#57606a" stroke="#1f2328"/>
+    <rect x="1082.6" y="480" width="21" height="40" fill="#57606a" stroke="#1f2328"/>
+    <rect x="1106"  y="480" width="21" height="40" fill="#57606a" stroke="#1f2328"/>
+    <rect x="1129.4" y="480" width="21" height="40" fill="#57606a" stroke="#1f2328"/>
+    <rect x="1152.8" y="480" width="21" height="40" fill="#ffebe9" stroke="#cf222e"/>
+  </g>
+  <text x="872" y="540" class="s">F1–F6 bianchi</text>
+  <text x="1012" y="540" class="s">F7–F12 neri</text>
+  <text x="1180" y="540" class="s" text-anchor="end">F13 scarti</text>
+  <text x="872" y="557" class="s">un contenitore per tipo e colore</text>
+  <circle class="num" cx="858" cy="573" r="13"/><text x="858" y="578" class="n">7</text>
+  <text x="880" y="579" class="m">F · Contenitori</text>
+
+  <!-- Ritorno degli scarti -->
+  <path d="M1163,522 L1163,600 L100,600 L100,314" fill="none" stroke="#1a7f37" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#freccia)"/>
+  <circle class="num" cx="240" cy="600" r="13"/><text x="240" y="605" class="n">8</text>
+  <text x="262" y="592" class="s">scarti (F13): controllo a mano, poi di nuovo nella tramoggia</text>
+
+  <!-- Legenda -->
+  <text x="20" y="650" class="m">Legenda</text>
+  <rect class="pla" x="20" y="660" width="26" height="14"/><text x="56" y="672" class="t">parte stampata in PLA, a gravità</text>
+  <rect class="att" x="20" y="684" width="26" height="14"/><text x="56" y="696" class="t">attuatore (servo)</text>
+  <rect class="ele" x="20" y="708" width="26" height="14"/><text x="56" y="720" class="t">elettronica: sensori e controllore</text>
+  <line x1="20" y1="739" x2="44" y2="739" stroke="#1a7f37" stroke-width="2.5" marker-end="url(#freccia)"/><text x="56" y="744" class="t">percorso dei pezzi</text>
+  <line x1="20" y1="763" x2="46" y2="763" class="sig"/><text x="56" y="768" class="t">segnali e comandi</text>
+
+  <!-- Decisione per ogni pezzo -->
+  <text x="350" y="650" class="m">Decisione per ogni pezzo (G)</text>
+  <text x="350" y="674" class="t">1. D1: la sagoma dà il tipo, la luminosità il colore</text>
+  <text x="350" y="695" class="t">2. D3: peso del pezzo</text>
+  <text x="350" y="716" class="t">3. tipo non riconosciuto → F13</text>
+  <text x="350" y="737" class="t">4. peso sotto la soglia del suo tipo (spiombato) → F13</text>
+  <text x="350" y="758" class="t">5. altrimenti → contenitore del tipo e del colore (F1–F12)</text>
+  <text x="350" y="779" class="s">Feltro mancante: escluso per ora (idea: base concava = senza feltro).</text>
+
+  <!-- G · Controllore -->
+  <rect class="ele" x="880" y="630" width="300" height="80" rx="8"/>
+  <text x="894" y="653" class="me">G · Controllore</text>
+  <text x="894" y="673" class="s">Raspberry Pi: legge D1 e D3,</text>
+  <text x="894" y="690" class="s">comanda C1, D4 ed E1</text>
+  <rect class="ele" x="880" y="722" width="300" height="56" rx="8"/>
+  <text x="894" y="744" class="me">H · Pannello</text>
+  <text x="894" y="764" class="s">avvio/arresto, spie, alimentazione 5 V</text>
+  <line x1="1030" y1="710" x2="1030" y2="722" class="sig"/>
+</svg>

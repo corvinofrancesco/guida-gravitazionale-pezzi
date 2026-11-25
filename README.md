@@ -3,25 +3,71 @@
 Prototipo **sperimentale**, da stampare in 3D in PLA, per i set usati nei corsi.
 **Scopo:** ricevere pezzi mescolati, **ordinarli per tipo** (re, regina, alfiere, cavallo,
 torre, pedone) **e per colore**, e **separare quelli danneggiati** (spiombati, senza feltro).
-La gravità fa il grosso del lavoro; il colore lo riconosce una **stazione elettronica di
-controllo** a fine guida (telecamera o sensore di luminosità). Portare i pezzi in verticale
-è un mezzo, non lo scopo: un pezzo non raddrizzato può finire negli scarti e ripassare; il
-guasto da evitare è il **blocco** della guida.
 
-Moduli attuali: **A** imbuto di alimentazione, **B** rampa con guide e raddrizzatore, **C**
-tratto di uscita. Smistamento e stazione elettronica sono da progettare.
+**Architettura scelta (2026-11-25, «alternativa B»):** la gravità porta i pezzi, uno alla
+volta, a una **stazione elettronica** che riconosce **tipo e colore** con una telecamera e
+**pesa** il pezzo per scoprire gli spiombati; un **distributore a servo** lo manda nel
+contenitore giusto. I pezzi **non vanno raddrizzati**. Il guasto da evitare è il **blocco**
+della guida.
 
-> **Stato (2026-11-25).** Il cartone è stato abbandonato il 2026-11-22. Le sezioni 2–12
-> descrivono il prototipo in cartone (sagome SVG di `genera_svg.py`) e restano come
-> riferimento storico. La versione stampata è proposta in
-> [costruzione/stampa3d.md](costruzione/stampa3d.md); la riparazione dei pezzi (feltro e
+> **Avviso onesto (obbligatorio).** Questo NON è un meccanismo validato. Ogni parte dello
+> schema qui sotto è un'ipotesi da provare: solo una prova fisica può dire se funziona.
+
+> **Stato (2026-11-25).** Il cartone è stato abbandonato il 2026-11-22. Le sezioni 1–12
+> descrivono il prototipo in cartone con raddrizzatore (sagome SVG di `genera_svg.py`) e
+> restano come riferimento storico. Anche la proposta in
+> [costruzione/stampa3d.md](costruzione/stampa3d.md) è pensata per la guida con
+> raddrizzatore: va rivista per l'architettura B. La riparazione dei pezzi (feltro e
 > zavorra) è in [costruzione/riparazione_pezzi.md](costruzione/riparazione_pezzi.md).
 
-> **Avviso onesto (obbligatorio).** Questo NON è un meccanismo validato. La gravità
-> **non** raddrizza un pezzo da qualunque orientamento. Il raddrizzatore (combi `B4`
-> + striscia `B5`) è una **prima ipotesi di forma**, pensata per essere osservata,
-> regolata e — se serve — **ritagliata di nuovo** dopo le prime prove. Alcuni
-> orientamenti di partenza resteranno probabilmente irrecuperabili: è previsto.
+## Architettura
+
+![Schema dell'architettura B: tramoggia, scivolo, coda e cancello, stazione di riconoscimento, distributore, contenitori](docs/architettura.svg)
+
+| Passo | Modulo | Cosa succede | Come (ipotesi) |
+|---|---|---|---|
+| 1 | **A** · Tramoggia | l'operatore versa i pezzi alla rinfusa | PLA; uscita di almeno 50 mm, così il re non si incastra |
+| 2 | **B** · Scivolo | i pezzi scendono, coricati o in piedi, senza essere raddrizzati | PLA, canale a U, 30–35°: a 30° un pezzo scivola se l'attrito è sotto 0,58 (tan 30°), da verificare con il kit di misura |
+| 3 | **C** · Coda e cancello | i pezzi aspettano in fila; il cancello `C1` ne lascia passare uno solo quando la stazione è libera | servo `C1` |
+| 4 | **D** · Stazione | il pezzo si ferma sulla piattaforma; la webcam `D1`, con la luce costante `D2`, ne misura la sagoma (→ tipo) e la luminosità (→ colore) | webcam USB, stazione chiusa, luci LED |
+| 5 | **D** · Stazione | la cella di carico `D3` pesa il pezzo | nel modello di simulazione uno spiombato pesa tra un quarto e un terzo di un pezzo sano (da verificare con la bilancia) |
+| 6 | **G**, **E** | il controllore `G` sceglie il contenitore (riquadro «Decisione» dello schema) e il servo `E1` ruota il tubo del distributore | Raspberry Pi; tubo girevole su 13 contenitori |
+| 7 | `D4` → **E** → **F** | la sponda `D4` si apre, il pezzo scende nel tubo e cade nel contenitore: `F1`–`F6` bianchi, `F7`–`F12` neri, `F13` scarti | servo `D4` |
+| 8 | `F13` | scarti (non riconosciuti, spiombati): controllo a mano, poi di nuovo nella tramoggia | operatore |
+
+Codici: **A**–**F** moduli del percorso dei pezzi, **G** controllore, **H** pannello (avvio/arresto,
+spie, alimentazione). I codici delle singole parti stampate verranno assegnati nel progetto di
+dettaglio.
+
+**Decisioni dell'utente (2026-11-25):**
+- controllore **Raspberry Pi** (l'utente ne ha due, modelli da indicare) con la **webcam
+  USB** già provata sul Raspberry;
+- distributore: **tubo girevole su 13 contenitori**;
+- feltro mancante: **escluso per ora** (la classificazione conta di più). Idea per dopo: senza
+  feltro la base è **concava**, con un foro al centro (con o senza zavorra); con il feltro è
+  piatta.
+
+**Tempo per pezzo (stima, da misurare sul prototipo).** Obiettivo dell'utente: 60 s. Con
+componenti economici (servo SG90, cella di carico con HX711, webcam USB):
+
+| Fase | Tempo stimato | Cosa lo limita |
+|---|---|---|
+| cancello `C1` apre e chiude, il pezzo arriva sulla piattaforma | 0,4–0,8 s | velocità del servo, scivolata |
+| il pezzo si ferma (niente oscillazioni o rotolamenti) | 0,3–0,8 s | forma della piattaforma (una culla a V aiuta) |
+| foto e analisi della sagoma | 0,1–0,3 s | modello di Raspberry Pi; in parallelo alla pesata |
+| pesata stabile | 0,2–1,0 s | HX711 a 80 o a 10 letture al secondo |
+| rotazione di `E1`, apertura di `D4`, caduta nel contenitore | 0,5–1,0 s | angolo da percorrere, lunghezza del tubo |
+| **totale per pezzo** | **circa 1,5–3,5 s** | |
+
+Un set da 32 pezzi richiederebbe quindi circa **1–2 minuti**, i due set di un corso (64 pezzi)
+**2–4 minuti**, più i passaggi degli scarti. Per stare sotto i 60 s **per set** servono meno di
+1,9 s per pezzo: si può tentare facendo sovrapporre le fasi (il pezzo successivo avanza mentre
+il precedente cade nel tubo) e usando l'HX711 a 80 letture al secondo.
+
+**Da decidere:**
+- quale dei due Raspberry Pi usare (dipende da modello e porte USB);
+- forma della piattaforma `D3` (culla a V o piano) e del tubo `E`;
+- soglie di peso per riconoscere gli spiombati (servono le pesate dei pezzi).
 
 ---
 
