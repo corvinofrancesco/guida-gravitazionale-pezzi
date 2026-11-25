@@ -16,7 +16,7 @@ con il campione (`procedure.md`, passo 0).
 | B4 | Combo guida curva | 2 | cartone ondulato | cartone 3 mm; profilo curvo tagliato in più passate |
 | B5 | Striscia guida curva | 1 | cartoncino sottile | **cartoncino 0,3–0,5 mm: va procurato** |
 | B6 | Gamba inclinazione | 2 | cartone spesso (2–3 strati) | 2 strati di cartone 3 mm incollati (6 mm) |
-| BP1 | Base d'appoggio | 1 | cartone rigido | 2 strati di cartone 3 mm incollati |
+| BP1 | Base d'appoggio | 1 | cartone rigido | 1 strato di cartone 3 mm fissato su tavola di legno 2×60×80 cm (ipotesi, vedi `inventario.md`) |
 | C1 | Piano uscita | 1 | cartone rigido | cartone 3 mm |
 | C2 | Guida laterale uscita | 2 | cartone ondulato | cartone 3 mm; come B3 |
 

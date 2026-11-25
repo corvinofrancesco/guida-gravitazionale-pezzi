@@ -6,11 +6,14 @@ Compilato con le informazioni date dall'utente il 2026-11-16. Aggiornalo quando 
 
 | Voce | Dettaglio | Note |
 |---|---|---|
-| Cartone | spessore **3 mm** | tipo (ondulato a onda singola? pressato?) e quantità da annotare |
+| Cartone | **ondulato a onda singola**, spessore **3 mm**, solo **ritagli** (circa A4) | quantità: il meno possibile, vedi «Stima del cartone»; eventuale acquisto da valutare |
 | Taglierino | sì | lama nuova per ogni sessione di taglio; segmenti da spezzare quando non tagliano |
-| Pinzatrice (graffette) | sì | da verificare quale modello e quanto cartone riesce a forare |
+| Graffettatrice manuale leggera (sparapunti da legno/tappezzeria) | sì, punte **~5 mm** (stima a occhio, da misurare) | già usata con pannelli di plastica dietro o fissando su compensato da 5 mm; le punte non si ripiegano: serve un supporto dietro |
+| Pinzatrici (graffette ripiegate) | sì | forano **3 mm**: adatte a unire un singolo strato di cartone a nastro/cartoncino o a sovrapposizioni sottili; su due strati (6 mm) da provare |
 | Stampante | HP DeskJet 2721e, A4 | non stampa i primi ~13 mm dall'alto: usare i file già tarati (`dati/strumenti/`) |
-| Stampante 3D | presente, **non ancora operativa** | vedi sotto |
+| Piani rigidi | pannello di compensato da 5 mm; **tavole 2×60×80 cm** | una tavola fa da base di lavoro e di prova (vedi «Fissaggi») |
+| Stampante 3D | **Ultimaker 3**, doppio estrusore, piatto **215×215×200 mm** con un solo estrusore attivo (197×215 con due), **due print core AA 0.4** (confermati dall'utente il 2026-11-22) | materiale principale: **PLA**; vedi sotto |
+| Stampante 3D di riserva | Prusa i3 | ferma da tempo, **funzionamento incerto**: non contarci |
 
 ## Da procurarsi (proposta, in ordine di utilità)
 
@@ -24,20 +27,71 @@ Compilato con le informazioni date dall'utente il 2026-11-16. Aggiornalo quando 
 | Calibro (anche economico, plastica) | misurare lo spessore reale del cartone e le quote dopo il taglio | strisce di carta calibrate |
 | Bilancia da cucina | peso dei pezzi (dati/) | — |
 
-## Stampante 3D: come usarla, quando sarà pronta
+## Stampante 3D
 
-`AGENTS.md` oggi esclude le parti stampate in 3D. Se la stampante entra in funzione, i punti
-dove conviene sono pochi e dove il cartone da 3 mm è debole:
+Ammessa dalla decisione dell'utente del 2026-11-16 (regola 5 di `AGENTS.md`). Materiale
+principale: PLA. Vincoli che contano per il progetto:
 
-- **guide del canale** (`B3`, `C2`): larghezza esatta e ripetibile (30/34/38 mm);
-- **supporto per il telefono** e il foglio di misura;
-- **gradini di inclinazione** (`B6`) a 15°/20°/25°.
+- **Piatto 215×215 mm** con un solo estrusore attivo (in Cura va disattivato quello non
+  usato, altrimenti l'area scende a 197×215), altezza utile 200 mm. Fermagli del vetro e brim
+  tolgono spazio: il progetto in `stampa3d.md` tiene ogni parte entro 180×180×180 mm. Una
+  rampa più lunga va **divisa in tratti** con un giunto.
+- **Print core: due AA 0.4**, adatti al PLA con i profili standard di Cura. Senza un core BB
+  non si stampano supporti solubili in PVA: tutte le parti vanno progettate **senza
+  supporti**.
+- **Tempo di stampa**: una guida intera richiede molte ore. Conviene stampare prima solo le
+  parti critiche (raccordo rampa → uscita, guide `C2`) e verificarle.
+- L'**attrito PLA–base del pezzo** non è misurato: va misurato su un provino stampato
+  (piano inclinato fino allo slittamento) prima di fidarsi della simulazione.
 
-Non è un requisito per partire: il prototipo di prova resta in cartone. Se si decide di
-ammettere le parti stampate, va cambiata la regola 5 di `AGENTS.md` con una decisione esplicita.
+## Stima del cartone
+
+Calcolata sugli ingombri delle sagome (report di `genera_svg.py`), quindi per eccesso sulla
+superficie e senza contare la disposizione reale sui ritagli.
+
+| Gruppo | Parti | Superficie (mm²) |
+|---|---|---:|
+| Imbuto | A1 ×2, A3 ×2, A5, A6 ×2 | 65 788 |
+| Rampa | B1, B2 ×2, B3 ×2, B4 ×2 | 83 960 |
+| Gambe | B6 ×2, a 2 strati | 30 816 |
+| Base | BP1, a 2 strati | 56 280 |
+| Uscita | C1, C2 ×2 | 16 720 |
+| **Totale** | 20 pezzi in cartone 3 mm (B5 è cartoncino) | **253 564 ≈ 4,1 A4** |
+
+- La parte più grande (BP1, 140×201 mm) entra in un A4: i **ritagli formato A4 bastano**.
+- Con gli sprechi di disposizione e un terzo di scarto per prove e rifacimenti: **circa 8 A4**.
+  Il valore va corretto dopo il campione di piegatura (`procedure.md`, passo 0).
+- **Base BP1 a un solo strato** (ipotesi, da provare): con la tavola 2×60×80 cm sotto, la
+  rigidità la dà la tavola; BP1 serve solo per le linee di registro (cerniera della rampa,
+  impronta del modulo C). Risparmio ~0,45 A4: superficie **≈ 3,6 A4**, con disposizione e
+  scarto **circa 7 A4**. Non eliminarla: senza le linee di registro si perdono i riferimenti
+  di montaggio.
+- **Ondulato e direzione delle onde**: tagliare le parti lunghe (B2, B3, C2, B1) con le onde
+  **parallele al lato lungo**, dove il cartone è più rigido; le pieghe vengono meglio
+  **parallele alle onde**. Annotare sulla sagoma la direzione scelta prima di tagliare.
+
+## Fissaggi con quello che hai (da provare sul campione)
+
+- **Pinzatrice che fora 3 mm**: unioni sovrapposte di un solo strato, linguette, cartoncino B5
+  sulle B4. Su due strati (B6, BP1) provarla prima su un ritaglio.
+- **Sparapunti (punte ~5 mm)**: le punte non si ripiegano, quindi non unisce cartone a
+  cartone. Su legno attraversano 3 mm di cartone e entrano solo **~2 mm** nella tavola: presa
+  debole, da provare su un ritaglio. Due strati (6 mm) non arrivano al legno.
+  Uso proposto: **fissare BP1 (1 strato) alla tavola** in 4–6 punti, lontano dalle linee di
+  registro; se non tiene, nastro di carta o biadesivo sul perimetro.
+- Le parti **regolabili** (canali B3/C2, paratia A5, soglia) restano a **nastro di carta**:
+  le graffette non si spostano senza rovinare il cartone.
+
+## Domande risolte (2026-11-16)
+
+1. Cartone **ondulato a onda singola**, 3 mm, disponibile **solo in ritagli**.
+2. Quantità: **minimizzare** il numero di fogli; l'acquisto è da valutare (stima sopra: ~8 A4).
+3. La «ciappatrice» è una **graffettatrice manuale leggera** da legno/tappezzeria; sono
+   disponibili anche **pinzatrici che forano 3 mm**.
+
+4. Piano rigido: compensato da 5 mm e **tavole 2×60×80 cm** → BP1 a 1 strato sulla tavola.
+5. Punte dello sparapunti: **~5 mm**, stima a occhio.
 
 ## Domande aperte
 
-1. Il cartone è ondulato o pressato? Hai un foglio grande (≥ 60×40 cm) o solo ritagli?
-2. Quanti A4 di cartone puoi dedicare al prototipo, comprese le prove e gli scarti?
-3. La «ciappatrice» è una pinzatrice/graffettatrice? Quale spessore riesce a forare?
+1. Misurare la lunghezza reale delle punte dello sparapunti quando possibile.
